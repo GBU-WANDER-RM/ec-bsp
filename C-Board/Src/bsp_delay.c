@@ -3,7 +3,7 @@
 #include "stm32f4xx_hal.h"
 
 /**
- *  @note 若要使用DWT版本的必须调用
+ * @note 使能 DWT 周期计数器，使用 DWT 延时前必须调用
  */
 void BSP_MicrosecondDelay_DWT_Init(void)
 {
@@ -12,8 +12,9 @@ void BSP_MicrosecondDelay_DWT_Init(void)
 }
 
 /**
- * @note 不能延时超过25s但是高精度，需要初始化
+ * @note DWT 微秒级延时，精度高、需先初始化
  * @param us 延时的微秒数
+ * @return BSP_OK / BSP_INIT_FAILED（DWT 未使能）
  */
 int32_t BSP_MicrosecondDelay_DWT(uint32_t us)
 {
@@ -27,7 +28,7 @@ int32_t BSP_MicrosecondDelay_DWT(uint32_t us)
 }
 
 /**
- * @note可以延时很久，精度没有开DWT的高，不需要初始化
+ * @note SysTick 微秒级延时，无需初始化、可长时间延时，精度低于 DWT
  * @param us 延时的微秒数
  */
 void BSP_MicrosecondDelay_SysTick(uint32_t us)
