@@ -4,9 +4,15 @@
 #include "bsp_board.h"
 #include "stm32f4xx_hal_spi.h"
 
+/**
+ * @note 由 board.h 的有效电平生成片选选中/释放时的 GPIO 电平
+ */
 #define BSP_CS_STATE_ON(BSP_SPI_X_CS_X_ACTIVE)  ((BSP_SPI_X_CS_X_ACTIVE) ? GPIO_PIN_SET   : GPIO_PIN_RESET)
 #define BSP_CS_STATE_OFF(BSP_SPI_X_CS_X_ACTIVE) ((BSP_SPI_X_CS_X_ACTIVE) ? GPIO_PIN_RESET : GPIO_PIN_SET  )
 
+/**
+ * @note 利用 SPI_NUMBER 例化句柄表
+ */
 static const struct
 {
     SPI_HandleTypeDef *hspix;
@@ -14,6 +20,9 @@ static const struct
     {BSP_SPI_0_HANDLE},
 };
 
+/**
+ * @note 利用 CS_NUMBER 例化片选表，ON/OFF 电平预存在表里
+ */
 static const struct
 {
     GPIO_TypeDef* Port;
@@ -27,7 +36,12 @@ static const struct
         BSP_CS_STATE_ON(BSP_SPI_0_CS_1_ACTIVE), BSP_CS_STATE_OFF(BSP_SPI_0_CS_1_ACTIVE)},
 };
 
-
+/**
+ * @note 设置片选状态
+ * @param cs 片选编号
+ * @param state 选中/释放
+ * @return BSP_OK / BSP_ERROR
+ */
 int32_t BSP_SPI_CS_SetPin(BSP_SPI_CS_t cs, BSP_SPI_CS_STATE_t state)
 {
     if (cs >= BSP_SPI_CS_NUMBER) return BSP_ERROR;
@@ -35,6 +49,15 @@ int32_t BSP_SPI_CS_SetPin(BSP_SPI_CS_t cs, BSP_SPI_CS_STATE_t state)
     return BSP_OK;
 }
 
+/**
+ * @note SPI 全双工收发
+ * @param spi SPI 编号
+ * @param tx_data 发送数据
+ * @param rx_data 接收数据
+ * @param size 字节数
+ * @param timeout 超时时间（ms）
+ * @return BSP_OK / BSP_ERROR / BSP_BUSY / BSP_TIMEOUT
+ */
 int32_t BSP_SPI_TXRX(BSP_SPI_t spi, const uint8_t *tx_data, uint8_t *rx_data, uint16_t size, uint32_t timeout)
 {
     if (spi >= BSP_SPI_NUMBER || Spi[spi].hspix == NULL) return BSP_ERROR;
