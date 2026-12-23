@@ -2,6 +2,7 @@
 #define BSP_DRIVER_BSP_BOARD_H
 
 #include "main.h"
+#include "usbd_cdc.h"
 
 //HSE   Part
 #define BSP_HSE_EXPECTED 25000000UL
@@ -104,5 +105,22 @@ extern TIM_HandleTypeDef htim14;
 //FLASH Part
 /* 当前有效扇区数：1MB = 12（换 2MB 器件改 24） */
 #define BSP_FLASH_SECTOR_NUMBER 12U
+
+//ADC   Part
+//句柄与 bsp_adc.h 的编号一一对应
+extern ADC_HandleTypeDef hadc3;
+#define BSP_ADC_0_HANDLE &hadc3
+
+//WDG   Part
+//句柄与 bsp_wdg.h 的编号一一对应
+extern IWDG_HandleTypeDef hiwdg;
+extern WWDG_HandleTypeDef hwwdg;
+#define BSP_IWDG_HANDLE &hiwdg
+#define BSP_WWDG_HANDLE &hwwdg
+
+//USB   Part
+//句柄与 bsp_usb.h 的编号一一对应
+extern USBD_HandleTypeDef hUsbDeviceFS;
+#define BSP_USB_0_HANDLE &hUsbDeviceFS
 
 #endif //BSP_DRIVER_BSP_BOARD_H
